@@ -1,5 +1,3 @@
-console.log("hello World 2")
-
  const computerChoice = getComputerChoice()
  const  result = ExpressComputerChoice(computerChoice)
 
@@ -22,7 +20,7 @@ console.log("hello World 2")
    return convertResult
  }
 
-const getHumanChoice = "Pierre" //prompt("Que vas tu parier ?")
+const getHumanChoice = prompt("Que vas tu parier ?")
 
 function PlayRound(result, getHumanChoice){
     let c = result.toLowerCase()
@@ -34,6 +32,7 @@ function PlayRound(result, getHumanChoice){
     } else if (c === "papier" && h === "pierre"){winner = false
     } else if (c === "ciseaux" && h === "pierre"){winner = true
     } else if (c === "ciseaux" && h === "papier"){winner = false}
+    else {undefined}
     return winner
 }
 
@@ -41,12 +40,14 @@ let computerScore = 0
 let humanScore = 0
 const finalWinner = PlayRound(result, getHumanChoice)
 function augScore(finalWinner){
-    if (winner === false) {
+    if (finalWinner === false) {
         computerScore++
     } else {
         humanScore++
     }
 }
+
+augScore(finalWinner)
 
  console.log(result)
  console.log(getHumanChoice)
