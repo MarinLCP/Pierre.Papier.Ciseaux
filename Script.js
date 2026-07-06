@@ -8,14 +8,11 @@
    let convertResult = "x"
     if  (z === 0){
     convertResult = "Pierre"
-    }
-    else if (z === 1){
+    } else if (z === 1){
         convertResult = "Papier"
-    }
-    else if (z === 2) {
+    } else if (z === 2) {
         convertResult = "Ciseaux"
-    }
-   return convertResult
+    } return convertResult
  }
 
 // Déclaration du calcul du gagnant
@@ -31,7 +28,7 @@ function PlayRound(getHumanChoice){
     } else if (c === "papier" && h === "pierre"){winner = false
     } else if (c === "ciseaux" && h === "pierre"){winner = true
     } else if (c === "ciseaux" && h === "papier"){winner = false}
-    else {undefined}
+    else if (c === h){winner = null}
     return winner
 }
 
@@ -39,33 +36,33 @@ function PlayRound(getHumanChoice){
 let computerScore = 0
 let humanScore = 0
 function augScore(finalWinner){
-        if (finalWinner === false) {
-            computerScore++
-        } else {
-            humanScore++
-
+    if (finalWinner === false) {
+    computerScore++
+    } else if (finalWinner === true){
+    humanScore++}
+}
 
 // actions qui se passe quand l'utiliateurs joue
 Pierre.addEventListener("click", () => {
     const finalWinner = PlayRound("pierre")
+    augScore(finalWinner)
+    console.log(computerScore)
+    console.log(humanScore)
     }
-augScore(finalWinner)
- console.log(computerScore)
- console.log(humanScore)
 );
 
 Papier.addEventListener("click", () => {
     const finalWinner = PlayRound("papier")
-}
     augScore(finalWinner)
- console.log(computerScore)
- console.log(humanScore)
+    console.log(computerScore)
+    console.log(humanScore)
+    }
 );
 
 Ciseaux.addEventListener("click", () => {
     const finalWinner = PlayRound("Ciseaux")
+    augScore(finalWinner)
+    console.log(computerScore)
+    console.log(humanScore)
     }
-augScore(finalWinner)
- console.log(computerScore)
- console.log(humanScore)
 );
