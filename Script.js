@@ -20,7 +20,13 @@
    return convertResult
  }
 
-const getHumanChoice = prompt("Que vas tu parier ?")
+const Pierre = document.querySelector("#Pierre")
+const Papier = document.querySelector("#papier")
+const Ciseaux = document.querySelector("#Ciseaux")
+
+Pierre.addEventListener("Click", () => {PlayRound("Pierre")});
+Papier.addEventListener("Click", () => {PlayRound("Papier")});
+Ciseaux.addEventListener("Click", () => {PlayRound("Ciseaux")});
 
 function PlayRound(result, getHumanChoice){
     let c = result.toLowerCase()
