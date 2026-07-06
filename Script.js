@@ -39,7 +39,8 @@ function augScore(finalWinner){
     if (finalWinner === false) {
     computerScore++
     } else if (finalWinner === true){
-    humanScore++}
+    humanScore++
+    }
 }
 
 // actions qui se passe quand l'utiliateurs joue
