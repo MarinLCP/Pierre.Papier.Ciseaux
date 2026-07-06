@@ -1,6 +1,4 @@
- const computerChoice = getComputerChoice()
- const  result = ExpressComputerChoice(computerChoice)
-
+// déclaration des fonctions de hasards pour que l'ordinateur puisse jouer
  function getComputerChoice() {
    let randomNumb = Math.floor(Math.random()*3)
    return randomNumb
@@ -20,15 +18,10 @@
    return convertResult
  }
 
-const Pierre = document.querySelector("#Pierre")
-const Papier = document.querySelector("#papier")
-const Ciseaux = document.querySelector("#Ciseaux")
-
-Pierre.addEventListener("Click", () => {PlayRound("Pierre")});
-Papier.addEventListener("Click", () => {PlayRound("Papier")});
-Ciseaux.addEventListener("Click", () => {PlayRound("Ciseaux")});
-
-function PlayRound(result, getHumanChoice){
+// Déclaration du calcul du gagnant
+function PlayRound(getHumanChoice){
+    const computerChoice = getComputerChoice()
+    const  result = ExpressComputerChoice(computerChoice)
     let c = result.toLowerCase()
     let h = getHumanChoice.toLowerCase()
     let winner = false
@@ -42,20 +35,37 @@ function PlayRound(result, getHumanChoice){
     return winner
 }
 
+// déclaration du calcul du score
 let computerScore = 0
 let humanScore = 0
-const finalWinner = PlayRound(result, getHumanChoice)
 function augScore(finalWinner){
-    if (finalWinner === false) {
-        computerScore++
-    } else {
-        humanScore++
+        if (finalWinner === false) {
+            computerScore++
+        } else {
+            humanScore++
+
+
+// actions qui se passe quand l'utiliateurs joue
+Pierre.addEventListener("click", () => {
+    const finalWinner = PlayRound("pierre")
     }
-}
-
 augScore(finalWinner)
-
- console.log(result)
- console.log(getHumanChoice)
  console.log(computerScore)
  console.log(humanScore)
+);
+
+Papier.addEventListener("click", () => {
+    const finalWinner = PlayRound("papier")
+}
+    augScore(finalWinner)
+ console.log(computerScore)
+ console.log(humanScore)
+);
+
+Ciseaux.addEventListener("click", () => {
+    const finalWinner = PlayRound("Ciseaux")
+    }
+augScore(finalWinner)
+ console.log(computerScore)
+ console.log(humanScore)
+);
